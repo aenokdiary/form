@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CARNA 바디트윈 기획서·스토리보드</title>
+<meta name="claude:search" content="특허 10-3066595를 안드로이드 키오스크와 스마트폰 앱으로 만들기 위한 기획서와 화면 스토리보드. 범위, 화면 흐름, 분석 로직, 기술 구조, 위험 요소를 읽을 수 있다. 3D 인체 시각화 건강관리 앱 와이어프레임.">
+<style>
+:root{--bg:#f5f6f4;--card:#fff;--ink:#17201d;--sub:#5d6a65;--line:#d9dfdb;--acc:#d2561e;--soft:#fbeee6}
+@media(prefers-color-scheme:dark){:root{--bg:#111614;--card:#1a211e;--ink:#e8eeeb;--sub:#9dabA5;--line:#2e3834;--soft:#2e221b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+main{max-width:1080px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:28px;line-height:1.3;margin:0 0 6px}
+h2{font-size:20px;margin:44px 0 12px;padding-top:14px;border-top:2px solid var(--ink)}
+h3{font-size:16px;margin:24px 0 8px}
+p,ul,ol{margin:8px 0}ul,ol{padding-left:20px}
+.sub,small{color:var(--sub)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+nav a{border:1px solid var(--line);border-radius:99px;padding:3px 12px;color:var(--ink);text-decoration:none;font-size:13px;background:var(--card)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.warn{border-left:5px solid var(--acc);background:var(--soft);margin:10px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;background:var(--card);font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.flow b{font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px}
+.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;align-items:start}
+figure{margin:0}
+.phone,.kiosk{margin:0 auto;background:#fff;color:#17201d;display:flex;flex-direction:column;overflow:hidden;font-size:12px;line-height:1.45}
+.phone{width:250px;height:500px;border:7px solid #222b28;border-radius:30px}
+.kiosk{width:262px;height:470px;border:12px solid #cfd4d2;border-top-width:22px;border-radius:10px}
+.bar{padding:10px 12px 8px;font-weight:700;font-size:13px;border-bottom:1px solid #e3e7e5;display:flex;justify-content:space-between}
+.scr{flex:1;padding:10px 12px;display:flex;flex-direction:column;gap:7px;min-height:0}
+.tabs{display:flex;border-top:1px solid #e3e7e5;font-size:11px;text-align:center}
+.tabs span{flex:1;padding:8px 0;color:#7a8681}.tabs .on{color:#d2561e;font-weight:700}
+.btn{margin-top:auto;background:#d2561e;color:#fff;border-radius:9px;padding:9px;text-align:center;font-weight:700}
+.btn2{border:1px solid #c9d0cc;border-radius:9px;padding:7px;text-align:center}
+.row{border:1px solid #e0e5e2;border-radius:9px;padding:6px 9px;display:flex;justify-content:space-between;gap:6px}
+.note{background:#f3f5f4;border-radius:9px;padding:7px 9px;color:#46524d}
+.big{font-size:17px;font-weight:800;line-height:1.35}
+.dark{background:#10221d;color:#dff;border-radius:12px;display:flex;justify-content:center;align-items:center;flex:1;min-height:0}
+.dark svg{height:100%;max-height:250px}
+.chip{display:inline-block;border-radius:99px;padding:1px 8px;font-size:11px;color:#fff;font-weight:700}
+.g{background:#1e8e4e}.b{background:#2563d9}.r{background:#d63030}.o{background:#b96a00}
+.meter{height:8px;border-radius:9px;background:#e6eae8;overflow:hidden}.meter i{display:block;height:100%;background:#d2561e}
+figcaption{margin:9px auto 0;max-width:270px;font-size:13px}
+figcaption b{display:block;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>CARNA 바디트윈 — 안드로이드 기획서 · 스토리보드</h1>
+<div class="sub">초안 v0.1 · 2026-12-24 · 특허 제10-3066595호 「AI 기반 멀티모달 생체 데이터 통합형 개인화 3D 인체 해부학 시각화 시스템 및 방법」 · "바디트윈"은 가칭</div>
+<nav><a href="#s1">먼저 결정</a><a href="#s2">제품</a><a href="#s3">범위</a><a href="#s4">화면 구조</a><a href="#s5">스토리보드</a><a href="#s6">분석 로직</a><a href="#s7">기술</a><a href="#s8">일정</a><a href="#s9">확인할 것</a></nav>
+
+<h2 id="s1">1. 개발 전에 결정할 3가지</h2>
+<div class="box warn"><b>① 특허 권리범위: 스마트폰 앱만으로는 청구항 1에 해당하지 않을 수 있습니다.</b><br>청구항 1은 인터랙티브 정보 제공부가 <u>디스플레이 + 안면인식 영상 센서 + 파지형 생체 데이터 입력부를 가진 하드웨어 키오스크</u>로 구현된다고 한정합니다. 청구항 2~5는 모두 청구항 1에 종속됩니다. → <b>안드로이드 키오스크 앱을 본체로, 스마트폰 앱을 결과 열람·기록용 동반 앱으로</b> 설계했습니다. 최종 판단은 변리사 확인이 필요합니다.</div>
+<div class="box warn"><b>② 의료기기 해당 여부</b><br>명세서 예시처럼 질병코드(E88.81, M81.0, I49.9)나 장기 "잔존 수명"을 보여주면 식약처 의료기기(SaMD) 심사 대상이 될 가능성이 큽니다. 1차 출시는 <b>비의료 건강관리</b>(수치·참고범위·생활 가이드)로 하고, 진단·예후 표현은 넣지 않습니다. "정확도 95%", "이해도 40% 향상" 같은 명세서 수치는 실증 전에는 광고에 쓰지 않습니다.</div>
+<div class="box warn"><b>③ 민감정보 처리</b><br>건강정보와 얼굴 특징정보는 개인정보보호법상 별도 동의가 필요합니다. 안면인식은 <b>선택 기능</b>(QR 로그인으로 대체 가능), 원본 데이터는 단말에 남기지 않고 암호화 전송, 동의 철회와 삭제 기능은 1차 출시에 포함합니다.</div>
+
+<h2 id="s2">2. 제품 정의</h2>
+<p class="big">흩어진 검사 수치를 "내 몸 위"에서 보고, 무엇부터 관리할지 알 수 있는 서비스</p>
+<div class="scroll"><table>
+<tr><th>사용자</th><th>상황</th><th>얻는 것</th></tr>
+<tr><td>방문 고객 (40~70대 중심)</td><td>건강관리센터·약국·복지관 키오스크에서 3~5분 측정</td><td>3D 몸에 색으로 표시된 결과, 쉬운 설명, 휴대폰으로 받기</td></tr>
+<tr><td>개인 앱 사용자</td><td>집에서 결과 다시 보기, 검진표·웨어러블 데이터 추가</td><td>변화 추이, 생활 가이드, 음성 설명</td></tr>
+<tr><td>건강 코치·상담자</td><td>고객 동의를 받아 함께 보며 상담</td><td>우선순위 부위, 근거 수치, 상담 메모</td></tr>
+<tr><td>센터 관리자</td><td>기기와 이용 현황 관리</td><td>기기 상태, 이용 통계(비식별)</td></tr>
+</table></div>
+
+<h2 id="s3">3. 범위와 특허 구성 대응</h2>
+<div class="scroll"><table>
+<tr><th>특허 구성</th><th>1차 (MVP)</th><th>2차</th><th>3차</th></tr>
+<tr><td>100 데이터 통합<br><small>청구항 1·2</small></td><td>키오스크 BIA·ECG, 검진 수치 입력·촬영 인식, Health Connect. 표준 단위 정규화, 특징 벡터</td><td>DEXA·DICOM·FHIR 연동, 트랜스포머 융합·어파인 정렬</td><td>MRI·CT·초음파 영상 분할</td></tr>
+<tr><td>200 지속학습 AI<br><small>청구항 1·2</small></td><td>데이터 축적, 규칙 기반 판정(기준표)</td><td>분석 모델 + EWC 점진 학습</td><td>연합 학습</td></tr>
+<tr><td>300 3D 모델<br><small>청구항 3</small></td><td>성별·연령대·BMI 템플릿, HSV 색상 + 투명도</td><td>체형 세밀 변형, 내부 장기 확대</td><td>AR 오버레이</td></tr>
+<tr><td>400 대화형 설명<br><small>청구항 1</small></td><td>부위 터치 설명(생성형 AI, 근거 수치 표시), 음성(TTS), 한국어</td><td>영어·중국어, 음성 질문, 변화 시뮬레이션</td><td>원격 상담</td></tr>
+<tr><td>500 관리·보안<br><small>청구항 1</small></td><td>TLS, AES-256, 역할 권한, 동의·삭제, 키오스크 관리</td><td>자동 확장, FHIR 서버</td><td>—</td></tr>
+<tr><td>600 구조 건전성<br><small>청구항 4·5</small></td><td>—</td><td>카메라 자세 인식 프로토타입</td><td>유한요소 해석, 폰 미제스 응력 등급</td></tr>
+<tr><td>700 장기 예후<br><small>등록 청구항에 없음</small></td><td>—</td><td>—</td><td>인허가 검토 후 결정</td></tr>
+</table></div>
+<div class="box warn">청구항 1·2를 실시하려면 MVP에도 <b>파지형 센서, 안면인식, 통합 특징 벡터, 학습되는 분석 모델</b>이 있어야 합니다. 위 표의 MVP는 청구항 2의 융합·EWC를 2차로 미뤘습니다. 특허 실시 인정이 1차 출시 목표라면 이 둘을 앞당겨야 합니다.</div>
+
+<h2 id="s4">4. 화면 구조와 흐름</h2>
+<h3>키오스크</h3>
+<div class="flow"><b>K1 대기</b>→<b>K2 동의·본인확인</b>→<b>K3 기본정보</b>→<b>K4 측정</b>→<b>K5 분석 중</b>→<b>K6 3D 결과</b>→<b>K7 부위 상세</b>→<b>K8 저장·종료</b></div>
+<h3>스마트폰</h3>
+<div class="flow"><b>M1 시작·로그인</b>→<b>M2 동의</b>→<b>M3 홈</b>→ 탭: <b>내 몸 M4·M5</b><b>데이터 M6</b><b>추이 M7</b><b>설정 M8</b></div>
+<p class="sub">공통 예외: 측정 실패 시 2회 재시도 후 "건너뛰고 분석". 60초 동안 조작이 없으면 키오스크는 화면을 지우고 K1로 돌아갑니다. 데이터가 없는 부위는 회색 "정보 없음"으로 표시하고 AI가 추정해 색칠하지 않습니다.</p>
+
+<h2 id="s5">5. 스토리보드</h2>
+<p class="sub">예시 인물과 수치는 명세서 실시예 1(40세 남성, BMI 32)을 바탕으로 한 가상 데이터입니다.</p>
+<h3>키오스크 (세로형 터치스크린)</h3>
+<div class="boards" id="kiosk"></div>
+<p class="sub">건강 코치와 센터 관리자용 화면은 2차에서 웹으로 설계합니다. 1차 상담은 고객이 공유한 화면을 함께 보는 방식입니다.</p>
+<h3>스마트폰 앱</h3>
+<div class="boards" id="phone"></div>
+
+<h2 id="s6">6. 분석·표시 로직</h2>
+<h3>색상 규칙 (청구항 3)</h3>
+<div class="scroll"><table>
+<tr><th>상태</th><th>색 (HSV Hue)</th><th>함께 표시 (색각 이상 대응)</th></tr>
+<tr><td><span class="chip g">정상</span></td><td>녹색 120°</td><td>✓ 글자 "범위 안"</td></tr>
+<tr><td><span class="chip b">결핍</span></td><td>파랑 240°</td><td>▼ "부족"</td></tr>
+<tr><td><span class="chip r">과잉</span></td><td>빨강 0°</td><td>▲ "많음"</td></tr>
+<tr><td><span class="chip o">이상</span></td><td>주황 30°</td><td>! "확인 필요"</td></tr>
+</table></div>
+<p><b>투명도 제안:</b> 명세서 [0117]은 심할수록 더 투명하게 합니다. 그러면 가장 중요한 부위가 흐려집니다. 청구항 3은 방향을 정하지 않았으므로 <b>심할수록 진하게</b>(정상 0.25 → 심함 0.9) 하는 안을 권합니다.</p>
+<h3>후속 단계 수식</h3>
+<ul>
+<li><b>폰 미제스 응력</b>(청구항 5): √{[(s1−s2)²+(s2−s3)²+(s3−s1)²]/2}. 부하율이 80%를 넘고 1.5초 이상 지속될 때 위험으로 판정합니다. 명세서 예시(15, 5, −10 MPa)는 21.79 MPa로 계산이 맞습니다.</li>
+<li><b>열화 지수</b>(700): Σ 가중치 × (현재−표준)/(임계−표준). 예: ALT (60−20)/(100−20)=0.5.</li>
+</ul>
+<h3>명세서에서 구현 전에 정리할 점</h3>
+<ul>
+<li>등급 기준이 [0358~0360](80~100% D, 100% 이상 E)과 [0374](80% 초과+1.5초면 E)에서 서로 다릅니다. 앞의 세분 기준을 쓰는 것을 권합니다.</li>
+<li>골밀도를 키오스크 센서만으로 재는 것은 신뢰하기 어렵습니다. DEXA 결과 연동이 있을 때만 골밀도를 표시합니다.</li>
+<li>유한요소 해석은 단말에서 실시간 처리하기 어려우므로 서버 계산을 전제로 합니다. 100ms 목표는 화면 조작에만 적용합니다.</li>
+</ul>
+
+<h2 id="s7">7. 기술 구성</h2>
+<div class="scroll"><table>
+<tr><th>영역</th><th>제안</th></tr>
+<tr><td>앱</td><td>Kotlin + Jetpack Compose. 저장소 하나에 <code>app-kiosk</code>, <code>app-mobile</code>, 공통 모듈(<code>core</code>, <code>body3d</code>, <code>data</code>)</td></tr>
+<tr><td>3D</td><td>Google Filament(SceneView) + glTF. 해부 모델은 상용 라이선스 구매 권장(공개 모델은 동일조건 공유 의무 확인)</td></tr>
+<tr><td>키오스크</td><td>Lock Task 모드, CameraX + 얼굴 특징 추출 SDK, 측정 센서는 제조사 USB/BLE SDK</td></tr>
+<tr><td>휴대폰 연동</td><td>Health Connect(활동·심박·체성분), 검진표 촬영은 ML Kit 글자 인식 후 사용자가 확인</td></tr>
+<tr><td>서버</td><td>API 게이트웨이, 정규화·판정 서비스(Python), PostgreSQL, 암호화 파일 저장소, 국내 리전</td></tr>
+<tr><td>생성형 AI</td><td>서버에서만 호출. 검증한 건강지식 검색(RAG) + 판정 결과만 전달, 이름·얼굴은 보내지 않음. 진단 표현 필터</td></tr>
+</table></div>
+<div class="box">센서 → 키오스크 앱 → (TLS) → 정규화 → 특징 벡터 → 판정 → 색·투명도 JSON → 3D 렌더링 → 부위 터치 → 설명 생성(근거 수치 포함)</div>
+<h3>핵심 데이터</h3>
+<p><code>User</code> · <code>Consent</code> · <code>Measurement</code>(항목, 값, 단위, 출처, 시각) · <code>Assessment</code>(부위, 상태, 정도, 근거 Measurement, 규칙 버전) · <code>Explanation</code> · <code>Device</code></p>
+
+<h2 id="s8">8. 일정 (개발 3~4명 + 디자이너 1명 가정의 대략치)</h2>
+<div class="scroll"><table>
+<tr><th>단계</th><th>기간</th><th>끝났다고 보는 기준</th></tr>
+<tr><td>0. 확정</td><td>2~3주</td><td>권리범위·인허가 검토, 센서·기존 키오스크 확인, 판정 기준표 감수자 지정</td></tr>
+<tr><td>1. 프로토타입</td><td>6주</td><td>가상 데이터로 K1~K8 동작, 3D 색 표시·부위 터치</td></tr>
+<tr><td>2. MVP</td><td>10~12주</td><td>실제 센서·서버·AI 설명·휴대폰 앱, 보안 점검</td></tr>
+<tr><td>3. 현장 시범</td><td>4~6주</td><td>센터 1~2곳, 측정 완료율·이해도 확인</td></tr>
+</table></div>
+
+<h2 id="s9">9. 확인이 필요한 것</h2>
+<ol>
+<li>도면 2의 CARNA 키오스크는 실제 제품인가요? 운영체제, 측정 센서 모델, SDK 문서가 있나요?</li>
+<li>1차 목표는 무엇인가요: 센터 납품, 투자·과제용 시연, 일반 출시?</li>
+<li>스마트폰 앱도 1차에 함께 만들까요, 키오스크를 먼저 낼까요?</li>
+<li>건강 판정 기준표를 감수할 의료·영양 전문가가 있나요?</li>
+<li>실제 학습에 쓸 수 있는 동의받은 데이터가 있나요?</li>
+</ol>
+</main>
+<script>
+const body = hot => `<svg viewBox="0 0 120 260" aria-label="3D 인체 모형 자리">
+<g fill="#1e8e4e" fill-opacity=".25" stroke="#7fd8a8" stroke-width="1">
+<circle cx="60" cy="24" r="17"/><path d="M50 42h20l22 14 11 66-10 3-14-53-3 42 6 30-5 100H64l-4-78-4 78H43l-5-100 6-30-3-42-14 53-10-3 11-66 22-14z"/></g>
+<ellipse cx="66" cy="76" rx="8" ry="9" fill="${hot?'#e8890c':'#1e8e4e'}" fill-opacity=".7"/>
+<path d="M45 92q18-8 24 4-6 14-24 10z" fill="#d63030" fill-opacity="${hot?'.85':'.3'}"/>
+<ellipse cx="60" cy="122" rx="16" ry="13" fill="#d63030" fill-opacity="${hot?'.55':'.2'}"/></svg>`;
+const view = h => `<div class="dark">${body(h)}</div>`;
+const legend = `<div><span class="chip r">▲ 많음 2</span> <span class="chip o">! 확인 1</span> <span class="chip g">✓ 범위 안</span></div>`;
+const row = (a,b) => `<div class="row"><span>${a}</span><b>${b}</b></div>`;
+const btn = t => `<div class="btn">${t}</div>`;
+
+const kiosk = [
+['K1','대기','<div class="big" style="text-align:center;margin-top:30px">AI 건강관리센터<br>3분이면 내 몸이 보여요</div>'+view(false)+btn('화면을 눌러 시작'),'접근하면 안내 음성. 터치 → K2','글자 크게, 음성 안내 켜기 버튼 제공'],
+['K2','동의·본인확인','<div class="big">어떻게 확인할까요?</div><div class="note">☑ 건강정보 수집·이용 (필수)<br>☐ 얼굴인식 로그인 (선택)<br>☐ AI 학습 활용 (선택)</div><div class="btn2">휴대폰 QR로 로그인</div><div class="btn2">얼굴로 확인</div><div class="btn2">저장 없이 1회 이용</div>'+btn('동의하고 계속'),'필수 동의 후 → K3','선택 동의를 거부해도 이용 가능'],
+['K3','기본정보','<div class="big">기본 정보를 알려주세요</div>'+row('성별','남')+row('나이','40')+row('키','175 cm')+row('몸무게','98 kg')+row('BMI','32.0')+'<div class="note">3D 모형을 고르는 데 사용합니다</div>'+btn('다음'),'회원은 자동 입력. → K4','성별·연령대·BMI로 템플릿 선택'],
+['K4','측정','<div class="big">손잡이를 양손으로<br>가볍게 잡아 주세요</div><div class="note" style="text-align:center;font-size:40px">🤲</div>'+row('체성분 (BIA)','측정 중')+'<div class="meter"><i style="width:65%"></i></div>'+row('심전도 (ECG)','대기')+'<div class="btn2">검진표 촬영해서 추가</div>'+btn('측정 중… 12초'),'접촉 불량이면 자세 그림 안내. 완료 → K5','심박조율기 사용자·임산부는 BIA 제외 안내'],
+['K5','분석 중','<div class="big">데이터를 합치고 있어요</div>'+view(false)+row('① 단위 맞추기','✓')+row('② 데이터 통합','✓')+row('③ 상태 판정','…')+row('④ 3D 모형 만들기','대기'),'완료 → K6','실제 처리 단계를 그대로 표시'],
+['K6','3D 결과','<div class="big">먼저 볼 곳: 간·복부</div>'+legend+view(true)+'<div class="row"><span>↺ 돌리기</span><span>정면 · 측면</span><span>장기 · 근육 · 뼈</span></div>'+btn('색칠된 부위를 눌러보세요'),'부위 터치 → K7','우선순위 1개를 먼저 안내'],
+['K7','부위 상세','<div class="big">간 주변 <span class="chip r">▲ 많음</span></div>'+row('중성지방','250 / 150 미만')+row('내장지방 지수','180 / 100 미만')+row('출처','검진표 · BIA')+'<div class="note">중성지방과 내장지방이 참고범위보다 높아요. 식사와 활동량을 점검해 보세요. 정확한 확인은 의료기관에서 받으세요.</div><div class="btn2">🔊 읽어주기</div>'+btn('관리 가이드 보기'),'닫기 → K6, 가이드 → K8','모든 설명에 근거 수치와 출처 표시'],
+['K8','저장·종료','<div class="big">이번 주에 해볼 것</div>'+row('1','하루 30분 걷기')+row('2','단 음료 줄이기')+row('3','3개월 뒤 재측정')+'<div class="note" style="text-align:center;font-size:44px">▦<div style="font-size:12px">QR로 내 휴대폰에 저장</div></div>'+btn('종료하고 화면 지우기'),'종료 또는 60초 무조작 → K1','QR은 1회용, 짧은 유효시간']
+];
+const phone = [
+['M1','시작·로그인','<div class="big" style="margin-top:30px">바디트윈</div><div>내 몸으로 보는 건강 기록</div>'+view(false)+btn('휴대폰 번호로 시작'),'키오스크 QR로 열면 결과 연결. → M2',''],
+['M2','동의','<div class="big">내 정보는 내가 정해요</div><div class="note">☑ 서비스 이용약관 (필수)<br>☑ 건강정보 처리 (필수)<br>☐ AI 학습 활용 (선택)<br>☐ Health Connect 연동 (선택)</div><div class="note">설정에서 언제든 철회·삭제할 수 있습니다</div>'+btn('동의하고 시작'),'→ M3',''],
+['M3','홈','<div class="big">지난 측정 12월 24일</div>'+view(true)+row('먼저 볼 곳','간·복부')+row('오늘 걸음','3,240 / 6,000')+btn('내 몸 자세히 보기'),'→ M4','데이터가 없으면 "검진표 추가" 안내'],
+['M4','내 몸 3D','<div>'+['장기','근육','뼈'].map((t,i)=>`<span class="chip ${i?'':'o'}" style="${i?'background:#8a958f':''}">${t}</span>`).join(' ')+'</div>'+view(true)+legend+row('측정일','◀ 12/24 ▶'),'드래그 회전, 두 손가락 확대, 부위 터치 → M5','회색은 "정보 없음"'],
+['M5','부위 설명·질문','<div class="big">심장 <span class="chip o">! 확인</span></div>'+row('심박 변동성','평소보다 낮음')+row('출처','키오스크 ECG')+'<div class="note">Q. 왜 주황색인가요?<br>A. 최근 측정한 심박 변동성이 내 평소 값보다 낮아요. 가슴 통증이 있으면 바로 진료를 받으세요.</div><div class="btn2">🔊 읽어주기</div>'+btn('질문 입력하기'),'닫기 → M4','위험 증상 표현은 진료 안내를 우선'],
+['M6','데이터 추가','<div class="big">어떤 자료가 있나요?</div><div class="btn2">📷 검진 결과표 촬영</div><div class="btn2">✏️ 직접 입력</div><div class="btn2">⌚ Health Connect</div><div class="btn2">📄 파일 (PDF·DEXA)</div><div class="note">인식한 값<br>LDL 180 · HDL 35 · 공복혈당 120</div>'+btn('값 확인 후 저장'),'저장 → 재분석 → M4','자동 인식 값은 사용자가 확인해야 반영'],
+['M7','변화 추이','<div class="big">6개월 변화</div>'+row('체중','98 → 93 kg')+'<svg viewBox="0 0 220 90"><polyline points="5,15 45,22 85,20 125,42 170,55 215,66" fill="none" stroke="#d2561e" stroke-width="3"/></svg>'+row('중성지방','250 → 190')+row('내장지방 지수','180 → 150')+'<div class="note">참고범위에 가까워지고 있어요</div>'+btn('상담자에게 공유'),'공유는 기간 선택 + 동의 → 링크 발급',''],
+['M8','설정·개인정보','<div class="big">설정</div>'+row('음성·큰 글씨','켜짐')+row('연동 기기','1')+row('동의 관리','›')+row('공유 중인 상담자','없음')+row('내 데이터 내려받기','›')+row('계정·데이터 삭제','›'),'삭제는 재확인 후 처리',''],
+];
+const draw = (id,list,cls,tabs) => document.getElementById(id).innerHTML = list.map(([no,name,html,flow,rule],i) =>
+`<figure><div class="${cls}"><div class="bar"><span>${name}</span><span style="color:#d2561e">${no}</span></div><div class="scr">${html}</div>${tabs&&i>1?`<div class="tabs">${['홈','내 몸','데이터','추이','설정'].map((t,k)=>`<span class="${[0,1,1,2,3,4][i-2]!==undefined&&k===[0,1,1,2,3,4][i-2]?'on':''}">${t}</span>`).join('')}</div>`:''}</div><figcaption><b>${no} ${name}</b>${flow}${rule?`<br><small>${rule}</small>`:''}</figcaption></figure>`).join('');
+draw('kiosk',kiosk,'kiosk');
+draw('phone',phone,'phone',true);
+</script>
+</body>
+</html>
